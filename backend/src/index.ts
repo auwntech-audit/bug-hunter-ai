@@ -110,8 +110,8 @@ async function start() {
     await pool.query("SELECT 1");
     console.log("Database connection established");
 
-    httpServer.listen(PORT, "localhost", () => {
-      console.log(`Bug Hunter AI Backend running on http://localhost:${PORT}`);
+    httpServer.listen(PORT, "0.0.0.0", () => {
+      console.log(`Bug Hunter AI Backend running on port ${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
     });
   } catch (err) {

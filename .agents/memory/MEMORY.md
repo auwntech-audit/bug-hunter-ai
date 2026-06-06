@@ -1,0 +1,1 @@
+- [Bug Hunter AI Setup](bug-hunter-ai-setup.md) — architecture decisions, quirks, and env config for this project

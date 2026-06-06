@@ -9,6 +9,56 @@ channel = "stable-25_05"
 [userenv]
 
 [userenv.shared]
-NEXT_PUBLIC_API_URL = "http://localhost:3001"
+NEXT_PUBLIC_API_URL = "https://b9e779ec-1d73-4d8e-b55e-90da2e687882-00-1ad99mfg4dg5b.picard.replit.dev/api/backend"
 NODE_ENV = "development"
 SANDBOX_DIR = "/tmp/bug-hunter-sandbox"
+NEXTAUTH_URL = "https://b9e779ec-1d73-4d8e-b55e-90da2e687882-00-1ad99mfg4dg5b.picard.replit.dev"
+FRONTEND_URL = "https://b9e779ec-1d73-4d8e-b55e-90da2e687882-00-1ad99mfg4dg5b.picard.replit.dev"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Backend API"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Backend API"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd backend && npm run dev"
+waitForPort = 3001
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 80
